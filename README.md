@@ -12,7 +12,7 @@ SideContainer is a combined LiveContainer + SideStore source/build project.
 
 ## Build
 
-Run **Actions → Build → Run workflow** in GitHub to build on an Apple Xcode runner. The workflow produces unsigned `LiveContainer.ipa` and `LiveContainer+SideStore.ipa` artifacts. Sign/install using a supported method and your own signing setup. iSH cannot build iOS apps because it does not include Xcode or Apple SDKs.
+Run **Actions → Build → Run workflow** in GitHub to build on an Apple Xcode runner. The workflow produces an unsigned `LiveContainer.ipa` and `LiveContainer+SideStore.ipa` as run artifacts. Sign/install using a supported method and your own signing setup. iSH cannot build iOS apps because it does not include Xcode or Apple SDKs.
 
 This repository contains upstream projects and their original licenses. See `LICENSE` and `SideStoreSource/LICENSE`.
 

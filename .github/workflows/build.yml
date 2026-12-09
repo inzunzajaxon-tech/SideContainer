@@ -64,15 +64,20 @@ jobs:
           filetype_parameter: ${{ steps.filetype_parameter.outputs.filetype_parameter }}
           file_to_build: ${{ steps.file_to_build.outputs.file_to_build }}
         working-directory: LiveContainer
-        run: xcodebuild archive -archivePath "$GITHUB_WORKSPACE/$archive_path" -scheme "$scheme" -"$filetype_parameter" "$file_to_build" -sdk iphoneos -arch arm64 -configuration Release | xcpretty && exit ${PIPESTATUS[0]}
+        run: xcodebuild archive -archivePath "$archive_path" -scheme "$scheme" -"$filetype_parameter" "$file_to_build" -sdk iphoneos -arch arm64 -configuration Release | xcpretty && exit ${PIPESTATUS[0]}
       - name: Tar Build Artifact
+        working-directory: LiveContainer
         run: tar -cvf "$archive_path.xcarchive.tar" "$archive_path.xcarchive"
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.archive_path }}.xcarchive.tar
-          path: ${{ env.archive_path }}.xcarchive.tar
+          path: LiveContainer/${{ env.archive_path }}.xcarchive.tar
       - name: Create IPA
+        working-directory: LiveContainer
+        env:
+          archive_path: ${{ env.archive_path }}
+          scheme: ${{ env.scheme }}
         run: |
           sh .github/build_github.sh
 
@@ -80,13 +85,13 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.scheme }}.ipa
-          path: ${{ env.scheme }}.ipa
+          path: LiveContainer/${{ env.scheme }}.ipa
       
       - name: Upload LiveContainer+SideStore
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.scheme }}+SideStore.ipa
-          path: ${{ env.scheme }}+SideStore.ipa
+          path: LiveContainer/${{ env.scheme }}+SideStore.ipa
 
   release__nightly:
     name: Nightly Release
